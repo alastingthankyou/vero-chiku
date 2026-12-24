@@ -1,0 +1,1273 @@
+
+/* =========================================================
+   A LASTING THANK YOU
+   Christmas 2026 | Veronica & Chiku
+   Luxury Navy, Gold and White Theme
+========================================================= */
+
+
+/* 1. ROOT VARIABLES AND RESET */
+
+:root {
+    --navy: #0b1930;
+    --navy-light: #102440;
+    --navy-deep: #071222;
+    --navy-soft: #172d49;
+
+    --gold: #c9a45c;
+    --gold-light: #e5cc91;
+    --gold-dark: #94713b;
+
+    --white: #ffffff;
+    --ivory: #f8f5ed;
+    --muted: #aeb9c8;
+    --text-dark: #263449;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+    --script: 'Parisienne', cursive;
+
+    --transition: 0.4s ease;
+    --shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--navy-deep);
+}
+
+
+/* 2. BACKGROUND DECORATION */
+
+.background-decoration {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(201, 164, 92, 0.055),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(42, 77, 119, 0.15),
+            transparent 35%
+        ),
+        var(--navy);
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.12;
+}
+
+.glow-one {
+    top: 10%;
+    left: -150px;
+    background: var(--gold);
+}
+
+.glow-two {
+    bottom: 5%;
+    right: -150px;
+    background: #365d8a;
+}
+
+
+/* 3. MUSIC CONTROL */
+
+.music-control {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.music-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    border: 1px solid rgba(201, 164, 92, 0.55);
+    border-radius: 50px;
+    background: rgba(7, 18, 34, 0.85);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: var(--transition);
+}
+
+.music-button:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+#musicIcon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.music-button.playing #musicIcon {
+    animation: musicPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* 4. COMMON SECTION STYLES */
+
+section {
+    position: relative;
+}
+
+.section-container {
+    width: min(900px, 90%);
+    margin: auto;
+    text-align: center;
+}
+
+.section-eyebrow,
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.gold-line {
+    width: 55px;
+    height: 1px;
+    margin: 24px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.section-heading {
+    margin-bottom: 30px;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: clamp(38px, 6vw, 58px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+
+/* 5. WELCOME SECTION */
+
+.welcome-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 110px 25px 100px;
+    text-align: center;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(7, 18, 34, 0.96),
+            rgba(16, 36, 64, 0.91),
+            rgba(7, 18, 34, 0.97)
+        );
+}
+
+.welcome-section::before,
+.welcome-section::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(201, 164, 92, 0.15);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.welcome-section::before {
+    top: -110px;
+    left: -110px;
+}
+
+.welcome-section::after {
+    bottom: -110px;
+    right: -110px;
+}
+
+.welcome-content {
+    width: min(850px, 100%);
+    position: relative;
+    z-index: 1;
+    animation: welcomeAppear 1.5s ease both;
+}
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-heading {
+    margin-top: 25px;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: clamp(45px, 8vw, 82px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.welcome-heading span {
+    display: block;
+    margin-top: 8px;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.welcome-description {
+    max-width: 500px;
+    margin: 25px auto;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.welcome-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px auto;
+}
+
+.welcome-divider span:not(.divider-star) {
+    width: 65px;
+    height: 1px;
+    background: rgba(201, 164, 92, 0.5);
+}
+
+.divider-star {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.reveal-introduction {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+}
+
+.reveal-title {
+    margin-bottom: 15px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    max-width: 480px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 16px 30px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    background: transparent;
+    color: var(--gold-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px rgba(201, 164, 92, 0.15);
+}
+
+.primary-button span {
+    font-size: 18px;
+    transition: transform var(--transition);
+}
+
+.primary-button:hover span {
+    transform: translateX(5px);
+}
+
+.welcome-footer {
+    margin-top: 45px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    width: 24px;
+    height: 38px;
+    border: 1px solid rgba(201, 164, 92, 0.55);
+    border-radius: 20px;
+    transform: translateX(-50%);
+}
+
+.scroll-indicator span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 3px;
+    height: 7px;
+    border-radius: 5px;
+    background: var(--gold);
+    transform: translateX(-50%);
+    animation: scrollMove 1.5s infinite;
+}
+
+@keyframes scrollMove {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+}
+
+
+/* 6. DEDICATION SECTION */
+
+.dedication-section {
+    padding: 125px 20px;
+    background: rgba(16, 36, 64, 0.5);
+}
+
+.dedication-text {
+    max-width: 680px;
+    margin: 0 auto 25px;
+    color: #d3dce8;
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.7;
+}
+
+.dedication-highlight {
+    max-width: 620px;
+    margin: auto;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+}
+
+.decorative-star {
+    margin-top: 40px;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+
+/* 7. APPRECIATION LETTER SECTION */
+
+.letter-section {
+    padding: 120px 20px;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(201, 164, 92, 0.06),
+            transparent 55%
+        );
+}
+
+.letter-container {
+    width: min(850px, 100%);
+    margin: auto;
+    position: relative;
+}
+
+.letter-card {
+    position: relative;
+    padding: clamp(35px, 7vw, 80px);
+    background: var(--ivory);
+    color: var(--text-dark);
+    box-shadow: var(--shadow);
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(148, 113, 59, 0.3);
+    pointer-events: none;
+}
+
+.letter-header {
+    position: relative;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.letter-eyebrow {
+    color: var(--gold-dark);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.letter-header h2 {
+    margin-top: 15px;
+    color: var(--navy);
+    font-family: var(--serif);
+    font-size: clamp(37px, 6vw, 55px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.letter-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--gold-dark);
+}
+
+.letter-divider span:not(:nth-child(2)) {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.letter-content p {
+    margin-bottom: 25px;
+}
+
+.letter-greeting {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.letter-content strong {
+    color: #253e5c;
+    font-weight: 700;
+}
+
+.letter-prayer {
+    margin: 40px 0;
+    padding: 25px 30px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201, 164, 92, 0.07);
+}
+
+.letter-prayer p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-signature {
+    margin-top: 55px;
+}
+
+.letter-signature p {
+    margin-bottom: 5px;
+    font-size: 17px;
+}
+
+.signature-name {
+    display: inline-block;
+    color: var(--navy);
+    font-family: var(--script);
+    font-size: 55px;
+    line-height: 1.4;
+}
+
+.letter-top-decoration,
+.letter-bottom-decoration {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    color: var(--gold);
+    font-size: 22px;
+    transform: translateX(-50%);
+}
+
+.letter-top-decoration {
+    top: -35px;
+}
+
+.letter-bottom-decoration {
+    bottom: -35px;
+}
+
+
+/* 8. BLESSING SECTION */
+
+.blessing-section {
+    padding: 130px 20px;
+    background: linear-gradient(
+        135deg,
+        var(--navy-deep),
+        var(--navy-light)
+    );
+}
+
+.blessing-symbol {
+    margin: 35px 0 20px;
+    color: var(--gold);
+    font-size: 35px;
+}
+
+.blessing-introduction {
+    max-width: 600px;
+    margin: 0 auto 45px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 23px;
+    font-style: italic;
+}
+
+.scripture-quote {
+    max-width: 680px;
+    margin: auto;
+    padding: 35px 30px;
+    border-top: 1px solid rgba(201, 164, 92, 0.35);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.35);
+}
+
+.scripture-quote p {
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.scripture-quote cite {
+    display: block;
+    margin-top: 25px;
+    color: var(--gold);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 2px;
+}
+
+.blessing-closing {
+    max-width: 650px;
+    margin: 40px auto 0;
+    color: #d3dce8;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+}
+
+
+/* 9. CLOSING SECTION */
+
+.closing-section {
+    min-height: 85vh;
+    min-height: 85svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 25px;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(201, 164, 92, 0.08),
+            transparent 65%
+        ),
+        var(--navy);
+}
+
+.closing-content {
+    width: min(750px, 100%);
+}
+
+.closing-content h2 {
+    margin: 25px 0;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: clamp(45px, 7vw, 72px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.closing-content h2 span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.closing-message {
+    max-width: 550px;
+    margin: 30px auto;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.7;
+}
+
+.closing-wish {
+    margin-top: 40px;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 27px;
+    font-style: italic;
+}
+
+.closing-star {
+    margin: 35px 0;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.closing-signature {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.closing-signature span {
+    display: block;
+    margin-top: 5px;
+    color: var(--gold-light);
+    font-family: var(--script);
+    font-size: 48px;
+    letter-spacing: 0;
+}
+
+.closing-footer {
+    margin-top: 40px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* 10. FOOTER */
+
+.site-footer {
+    padding: 25px 20px;
+    border-top: 1px solid rgba(201, 164, 92, 0.15);
+    background: var(--navy-deep);
+    text-align: center;
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.site-footer span {
+    padding: 0 7px;
+    color: var(--gold);
+}
+
+
+/* 11. REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 12. BACK TO TOP BUTTON */
+
+#backToTop {
+    position: fixed !important;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: var(--navy);
+    color: var(--gold);
+
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+#backToTop:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .music-control {
+        top: 15px;
+        right: 15px;
+    }
+
+    .music-button {
+        padding: 9px 13px;
+        font-size: 9px;
+    }
+
+    .welcome-section {
+        padding: 110px 20px 90px;
+    }
+
+    .welcome-heading {
+        font-size: clamp(43px, 10vw, 65px);
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .reveal-introduction {
+        font-size: 19px;
+    }
+
+    .reveal-title {
+        font-size: clamp(34px, 8vw, 48px);
+    }
+
+    .dedication-section,
+    .letter-section,
+    .blessing-section {
+        padding: 90px 18px;
+    }
+
+    .section-heading {
+        font-size: 42px;
+    }
+
+    .dedication-text {
+        font-size: 23px;
+    }
+
+    .letter-card {
+        padding: 45px 30px;
+    }
+
+    .letter-content {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .letter-greeting {
+        font-size: 23px;
+    }
+
+    .letter-prayer {
+        padding: 20px;
+    }
+
+    .scripture-quote {
+        padding: 30px 20px;
+    }
+
+    .closing-section {
+        min-height: 75vh;
+        min-height: 75svh;
+    }
+
+    .closing-message {
+        font-size: 21px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .eyebrow,
+    .section-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .welcome-heading {
+        font-size: 43px;
+    }
+
+    .welcome-heading span {
+        font-size: 42px;
+    }
+
+    .welcome-divider {
+        margin: 25px auto;
+    }
+
+    .welcome-divider span:not(.divider-star) {
+        width: 40px;
+    }
+
+    .primary-button {
+        padding: 14px 20px;
+        font-size: 10px;
+    }
+
+    .section-heading {
+        font-size: 37px;
+    }
+
+    .letter-card {
+        padding: 40px 23px;
+    }
+
+    .letter-card::before {
+        inset: 8px;
+    }
+
+    .letter-header {
+        margin-bottom: 35px;
+    }
+
+    .letter-header h2 {
+        font-size: 38px;
+    }
+
+    .letter-content {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .letter-prayer {
+        margin: 30px 0;
+        padding: 18px;
+    }
+
+    .signature-name {
+        font-size: 48px;
+    }
+
+    .blessing-introduction {
+        font-size: 20px;
+    }
+
+    .scripture-quote p {
+        font-size: 22px;
+    }
+
+    .closing-content h2 {
+        font-size: 45px;
+    }
+
+    .closing-message {
+        font-size: 19px;
+    }
+
+    #backToTop {
+        width: 44px;
+        height: 44px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+}
+
+
+/* 14. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================================
+   15. CHRISTMAS GOLD PARTICLES
+========================================================= */
+
+.welcome-section {
+    overflow: hidden;
+}
+
+.gold-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gold-particles span {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow:
+        0 0 8px rgba(229, 204, 145, 0.8),
+        0 0 16px rgba(201, 164, 92, 0.4);
+    opacity: 0;
+    animation: goldenDrift 12s linear infinite;
+}
+
+.gold-particles span:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+    animation-duration: 13s;
+}
+
+.gold-particles span:nth-child(2) {
+    left: 17%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 3s;
+    animation-duration: 16s;
+}
+
+.gold-particles span:nth-child(3) {
+    left: 26%;
+    animation-delay: 6s;
+    animation-duration: 14s;
+}
+
+.gold-particles span:nth-child(4) {
+    left: 35%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 2s;
+    animation-duration: 17s;
+}
+
+.gold-particles span:nth-child(5) {
+    left: 44%;
+    animation-delay: 8s;
+    animation-duration: 12s;
+}
+
+.gold-particles span:nth-child(6) {
+    left: 53%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 4s;
+    animation-duration: 15s;
+}
+
+.gold-particles span:nth-child(7) {
+    left: 62%;
+    animation-delay: 1s;
+    animation-duration: 14s;
+}
+
+.gold-particles span:nth-child(8) {
+    left: 71%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 7s;
+    animation-duration: 18s;
+}
+
+.gold-particles span:nth-child(9) {
+    left: 80%;
+    animation-delay: 5s;
+    animation-duration: 13s;
+}
+
+.gold-particles span:nth-child(10) {
+    left: 89%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 9s;
+    animation-duration: 16s;
+}
+
+.gold-particles span:nth-child(11) {
+    left: 94%;
+    animation-delay: 2s;
+    animation-duration: 15s;
+}
+
+.gold-particles span:nth-child(12) {
+    left: 4%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 10s;
+    animation-duration: 17s;
+}
+
+@keyframes goldenDrift {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.6);
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translate3d(25px, -50vh, 0) scale(1);
+    }
+
+    85% {
+        opacity: 0.45;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-15px, -105vh, 0) scale(0.5);
+    }
+}
+
+
+/* =========================================================
+   16. ELEGANT LETTER REVEAL
+========================================================= */
+
+/* Initial state when the letter enters the reveal observer */
+
+.letter-card.reveal {
+    opacity: 0;
+    transform: translateY(35px) scale(0.985);
+    filter: blur(2px);
+}
+
+/* Refined entrance when the letter becomes visible */
+
+.letter-card.reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 1.2s ease;
+}
+
+/* Gentle separation for the letter heading */
+
+.letter-card.reveal.visible .letter-header {
+    animation: letterHeaderAppear 1.1s ease 0.25s both;
+}
+
+@keyframes letterHeaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   17. SPECIAL FINAL MESSAGE
+========================================================= */
+
+.closing-final-note {
+    max-width: 570px;
+    margin: 35px auto 25px;
+    padding: 25px 20px;
+
+    border-top: 1px solid rgba(201, 164, 92, 0.35);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.35);
+
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: clamp(23px, 3.5vw, 30px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.65;
+
+    opacity: 0;
+    animation: finalMessageAppear 1.5s ease 0.4s forwards;
+}
+
+@keyframes finalMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   18. MOBILE ADJUSTMENTS
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .closing-final-note {
+        margin: 28px auto 22px;
+        padding: 20px 12px;
+        font-size: 23px;
+    }
+
+    .gold-particles span {
+        box-shadow: 0 0 8px rgba(229, 204, 145, 0.6);
+    }
+
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gold-particles span {
+        animation: none;
+        opacity: 0;
+    }
+
+    .closing-final-note {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .letter-card.reveal.visible .letter-header {
+        animation: none;
+    }
+
+}
